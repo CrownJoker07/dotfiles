@@ -1,6 +1,7 @@
 local servers = {
   "bashls",
   "clangd",
+  "kotlin_lsp",
   "pyright",
   "roslyn",
   "rust_analyzer",
