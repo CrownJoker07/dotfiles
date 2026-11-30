@@ -1,31 +1,25 @@
-local parsers = {
-  "bash",
-  "c_sharp",
-  "json",
-  "kotlin",
-  "lua",
-  "markdown",
-  "markdown_inline",
-  "python",
-  "typescript",
-  "vim",
-  "vimdoc",
+-- Omitted filetype lists default to the parser name.
+local languages = {
+  { "bash", { "bash", "sh" } },
+  { "c_sharp", { "cs" } },
+  { "json" },
+  { "kotlin" },
+  { "lua" },
+  { "markdown" },
+  { "markdown_inline", {} },
+  { "python" },
+  { "typescript", { "typescript", "typescriptreact" } },
+  { "vim" },
+  { "vimdoc", { "help" } },
 }
 
-local filetypes = {
-  "bash",
-  "cs",
-  "help",
-  "json",
-  "kotlin",
-  "lua",
-  "markdown",
-  "python",
-  "sh",
-  "typescript",
-  "typescriptreact",
-  "vim",
-}
+local parsers = {}
+local filetypes = {}
+for _, language in ipairs(languages) do
+  local parser, supported_filetypes = unpack(language)
+  parsers[#parsers + 1] = parser
+  vim.list_extend(filetypes, supported_filetypes or { parser })
+end
 
 return {
   {
@@ -53,7 +47,6 @@ return {
         end
       end
 
-      -- Parser names can differ from filetypes, e.g. c_sharp -> cs and vimdoc -> help.
       vim.api.nvim_create_autocmd("FileType", {
         pattern = filetypes,
         callback = function()
