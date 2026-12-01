@@ -202,6 +202,17 @@ local function return_from_explorer()
   vim.cmd.enew()
 end
 
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "netrw",
+  callback = function(event)
+    vim.keymap.set("n", "<Esc>", return_from_explorer, {
+      buffer = event.buf,
+      desc = "Return from explorer",
+      silent = true,
+    })
+  end,
+})
+
 vim.keymap.set("n", "<leader>e", function()
   if vim.bo.filetype == "netrw" then
     return_from_explorer()
