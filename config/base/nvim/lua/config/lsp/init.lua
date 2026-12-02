@@ -1,7 +1,6 @@
 local servers = {
   "bashls",
   "clangd",
-  "gradle_kts_lsp",
   "kotlin_lsp",
   "pyright",
   "roslyn",

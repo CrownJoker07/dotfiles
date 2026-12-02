@@ -1,7 +1,6 @@
 local tools = {
   "bash-language-server",
   "clangd",
-  "gradle-kts-lsp",
   "kotlin-lsp",
   "prettier",
   "pyright",
