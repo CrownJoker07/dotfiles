@@ -161,6 +161,40 @@ map("n", "<leader>ov", function()
   vim.fn.jobstart({ "code", "--new-window", root, "--goto", location }, { detach = true })
 end, opts("Open repository in Visual Studio Code"))
 
+map("n", "<leader>oa", function()
+  local path = vim.api.nvim_buf_get_name(0)
+  if path == "" then
+    path = vim.fn.getcwd()
+  end
+
+  local root = vim.fs.root(path, ".git")
+  if not root then
+    vim.notify("Could not find a Git repository for " .. path, vim.log.levels.ERROR)
+    return
+  end
+
+  local command
+  if vim.fn.has("mac") == 1 then
+    command = { "open", "-a", "Android Studio", root }
+  elseif vim.fn.executable("android-studio") == 1 then
+    command = { "android-studio", root }
+  elseif vim.fn.executable("studio") == 1 then
+    command = { "studio", root }
+  else
+    vim.notify("Android Studio launcher is not on PATH", vim.log.levels.ERROR)
+    return
+  end
+
+  vim.fn.jobstart(command, {
+    detach = true,
+    on_exit = function(_, code)
+      if code ~= 0 then
+        vim.notify("Android Studio launcher exited with code " .. code, vim.log.levels.ERROR)
+      end
+    end,
+  })
+end, opts("Open repository in Android Studio"))
+
 -- Open current buffer directory with system file manager
 map("n", "<leader>od", function()
   local path = vim.api.nvim_buf_get_name(0)
