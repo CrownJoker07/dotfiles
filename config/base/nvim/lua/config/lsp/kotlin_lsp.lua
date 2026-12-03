@@ -6,7 +6,7 @@ vim.api.nvim_create_autocmd("BufReadCmd", {
     local archive, entry = event.match:match("^jar://(.+)!/(.+)$")
     entry = vim.uri_decode(entry)
     local options = vim.bo[event.buf]
-    if vim.endswith(entry, ".class") then
+    if vim.endswith(entry, ".class") or vim.endswith(entry, ".kotlin_builtins") then
       local client = vim.lsp.get_clients({ name = "kotlin_lsp" })[1]
       local response = client and client:request_sync("workspace/executeCommand", {
         command = "decompile",
