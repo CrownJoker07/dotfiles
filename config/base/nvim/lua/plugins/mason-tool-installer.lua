@@ -1,6 +1,7 @@
 local tools = {
   "bash-language-server",
   "clangd",
+  "kmp-lsp",
   "kotlin-lsp",
   "prettier",
   "pyright",
