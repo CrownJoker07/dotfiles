@@ -30,7 +30,13 @@ vim.api.nvim_create_autocmd("LspAttach", {
   group = augroup("lsp_keymaps"),
   desc = "LSP keymaps",
   callback = function(event)
-    vim.keymap.set("n", "grd", vim.lsp.buf.definition, {
+    vim.keymap.set("n", "grd", function()
+      if vim.lsp.get_clients({ bufnr = event.buf, name = "kotlin_lsp" })[1] then
+        require("config.lsp.kotlin_lsp").definition()
+      else
+        vim.lsp.buf.definition()
+      end
+    end, {
       buffer = event.buf,
       desc = "Go to definition",
     })
