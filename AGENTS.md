@@ -1,39 +1,15 @@
 # Agent Guide
 
-This repository is a cross-platform dotfiles setup for macOS and Arch Linux.
-Keep the two systems as close as practical while respecting platform-specific
-package names, paths, and desktop behavior.
-
-## Repository Layout
-
-- `config/base/`: XDG config shared by macOS and Linux.
-- `home/base/`: home-directory dotfiles shared by macOS and Linux.
-- `config/macos/` and `home/macos/`: macOS-only overrides.
-- `config/linux/` and `home/linux/`: Linux-only overrides.
-- `packages/packages.conf`: package manifest for macOS Homebrew formulae/casks
-  and Arch pacman, archlinuxcn, and AUR packages.
-- `scripts/`: installer and symlink logic.
-
 ## Cross-Platform Rules
 
-- Prefer changing `base` files first. Add platform-specific files only when the
-  behavior truly differs between macOS and Linux.
+- Prefer shared files in `config/base/` and `home/base/`. Use platform overrides
+  only where macOS, Arch Linux, and Windows differ.
 - Preserve the installer flow: `install.sh` symlinks config first, then runs the
   platform package installer unless `-d` is used.
-- Keep package lists aligned by capability, not necessarily by exact package
-  name. For example, Homebrew cask `codex` corresponds to Arch `openai-codex`.
-- Do not add unrelated refactors or style churn while changing dotfiles.
-
-## Codex Configuration
-
-- Shared settings live in `home/base/.codex/dotfiles.config.toml` and load with
-  `codex -p dotfiles`.
-- Preserve the machine-local `~/.codex/config.toml`; keep internal provider URLs
-  there and API keys in environment variables.
+- Keep package lists aligned by capability across platforms.
 
 ## Package Management Rules
 
-- Do not add repository scripts that build system software from source.
 - Do not use `makepkg`, `cargo install`, `go install`, `pip install`, or manual
   `git clone` build flows for system dependencies.
 - Prefer package-managed binary installs: Homebrew on macOS, official `pacman`
@@ -47,8 +23,7 @@ package names, paths, and desktop behavior.
 - AUR packages are allowed only through an already installed AUR helper such as
   `paru` or `yay`. This repository must not build the helper itself; install
   `yay` through `archlinuxcn` when possible.
-- Do not add Flatpak support to the Linux installer. Prefer `pacman`,
-  `archlinuxcn`, then AUR helper packages.
+- Do not add Flatpak support to the Linux installer.
 - Before adding a package under `arch.aur` in `packages/packages.conf`, verify it
   is not already available in the official `pacman` or `archlinuxcn`
   repositories. Use the package-managed equivalent when available.
