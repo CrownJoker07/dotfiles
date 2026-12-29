@@ -11,6 +11,7 @@ local tools = {
   "stylua",
   "tree-sitter-cli",
   "typescript-language-server",
+  "vue-language-server",
 }
 
 return {

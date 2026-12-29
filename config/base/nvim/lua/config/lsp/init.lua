@@ -7,6 +7,7 @@ local servers = {
   "roslyn",
   "rust_analyzer",
   "ts_ls",
+  "vue_ls",
 }
 
 local M = {}
